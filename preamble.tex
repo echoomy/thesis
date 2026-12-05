@@ -1,0 +1,66 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[left=30mm,right=10mm,top=20mm,bottom=20mm]{geometry}
+
+\usepackage[english,main=russian]{babel}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\usepackage[onehalfspacing]{setspace}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+
+\usepackage{titlesec}
+\usepackage{titletoc}
+
+\newcommand{\headingstyle}{\normalfont\normalsize\hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+\newcommand{\sectionbreak}{\clearpage}
+
+\titleformat{\section}[block]{\headingstyle\filcenter}{ГЛАВА~\thesection.}{\wordsep}{\MakeUppercase}
+\titleformat{\subsection}[block]{\headingstyle\filcenter}{\thesubsection.}{\wordsep}{\MakeUppercase}
+\titleformat{\subsubsection}[block]{\headingstyle\filcenter}{\thesubsubsection.}{\wordsep}{\MakeUppercase}
+
+\titlespacing{\section}{0pt}{0pt}{\baselineskip}
+\titlespacing{\subsection}{0pt}{\baselineskip}{.5\baselineskip}
+\titlespacing{\subsubsection}{0pt}{\baselineskip}{.5\baselineskip}
+
+\setlocalecaption{russian}{contents}{Содержание}
+\setcounter{tocdepth}{2}
+
+\titlecontents{section}[0pt]
+	{\headingstyle\filright\contentsmargin{0pt}}
+	{ГЛАВА~\thecontentslabel.\space\MakeUppercase}
+	{\MakeUppercase}
+	{\titlerule*{.}~\thecontentspage}
+
+\titlecontents{subsection}[1.25cm]
+	{\headingstyle\filright\contentsmargin{0pt}}
+	{\contentspush{\thecontentslabel.\space}}
+	{}
+	{\titlerule*{.}~\thecontentspage}
+
+\usepackage{enumitem}
+
+\ExplSyntaxOn
+\newcommand{\gostletter}[1]{\tl_item:nn {абвгдежиклмнпрстуфхцшщэюя} {#1}}
+\ExplSyntaxOff
+\newcommand{\gostalph}[1]{\gostletter{\value{#1}}}
+\AddEnumerateCounter{\gostalph}{\gostletter}{щ}
+
+\setlist[itemize,enumerate]{noitemsep,topsep=.5\baselineskip,partopsep=0pt,align=left,left=\parindent}
+\setlist[itemize,1]{label=\textemdash}
+\setlist[enumerate,1]{label=\gostalph*)}
+\setlist[enumerate,2]{label=\arabic*),left=0pt,topsep=0pt}
+
+\usepackage{tabularray}
+
+\SetTblrTemplate{caption}{simple}
+\SetTblrStyle{caption}{l,font=\setstretch{1}}
+\DefTblrTemplate{caption-sep}{default}{~\textendash\space}
+\DefTblrTemplate{capcont}{default}{\noindent Продолжение таблицы~\thetable\par}
+\SetTblrTemplate{contfoot}{empty}
+
+\SetTblrInner[talltblr,longtblr]{hlines,vlines,rows={l,t,font=\setstretch{1}},row{1}={c}}
+\SetTblrInner[longtblr]{rowhead=1}
+\SetTblrOuter[longtblr]{halign=l}
